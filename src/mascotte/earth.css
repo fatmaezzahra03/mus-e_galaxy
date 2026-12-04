@@ -1,0 +1,53 @@
+.earth {
+  --size: 120px;
+  --atmo: rgba(90, 130, 255, 0.75);
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #02040c;
+  box-shadow:
+    0 0 0 1.5px var(--atmo),
+    0 0 12px 3px var(--atmo);
+  transition: box-shadow 0.4s ease;
+}
+
+.earth__map {
+  position: absolute;
+  inset: 0;
+  background-image: url('/earth-night.jpg'), url('/earth-night-fallback.jpg');
+  background-size: calc(var(--size) * 2) var(--size);
+  background-repeat: repeat-x;
+  animation: earth-spin 30s linear infinite;
+  filter: brightness(1);
+  transition: filter 0.4s ease;
+}
+
+/* Ombre de sphère + reflet d'atmosphère sur le bord éclairé */
+.earth__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.08), transparent 45%),
+    radial-gradient(circle at 50% 50%, transparent 52%, rgba(0, 0, 0, 0.7) 74%);
+  box-shadow:
+    inset -10px -6px 18px rgba(0, 0, 0, 0.85),
+    inset 5px 3px 10px rgba(110, 150, 255, 0.45);
+}
+
+.earth[data-speaking='true'] .earth__map { filter: brightness(1.45) saturate(1.2); }
+.earth[data-mood='happy'] { --atmo: rgba(255, 196, 90, 0.85); }
+.earth[data-mood='alert'] { --atmo: rgba(255, 70, 60, 0.9); animation: earth-pulse 1s ease-in-out 2; }
+.earth[data-mood='sleepy'] .earth__map { filter: brightness(0.35); animation-play-state: paused; }
+.earth[data-mood='sleepy'] { --atmo: rgba(90, 110, 160, 0.4); }
+
+@keyframes earth-spin {
+  from { background-position: 0 0; }
+  to { background-position: calc(var(--size) * -2) 0; }
+}
+@keyframes earth-pulse {
+  0%, 100% { box-shadow: 0 0 0 1.5px var(--atmo), 0 0 12px 3px var(--atmo); }
+  50% { box-shadow: 0 0 0 2px var(--atmo), 0 0 22px 8px var(--atmo); }
+}

@@ -1,0 +1,148 @@
+.mascotte {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: min(440px, calc(100vw - 32px));
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #1f2430;
+}
+
+.mascotte__bubble {
+  position: relative;
+  background: #1e2a5e;
+  color: #fff;
+  border: 2px solid #6f8cff;
+  border-radius: 18px;
+  padding: 12px 34px 12px 14px;
+  margin-right: 120px;
+  margin-bottom: 10px;
+  width: 300px;
+  max-width: calc(100vw - 150px);
+  animation: mascotte-pop 0.18s ease-out;
+}
+/* Pointe de la bulle, vers la planète */
+.mascotte__bubble::after {
+  content: '';
+  position: absolute;
+  right: 44px;
+  bottom: -14px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 14px solid var(--tail, #6f8cff);
+}
+.mascotte__bubble::before {
+  content: '';
+  position: absolute;
+  right: 46px;
+  bottom: -10px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 11px solid #1e2a5e;
+  z-index: 1;
+}
+.mascotte__bubble { --tail: #6f8cff; }
+.mascotte__bubble[data-mood='alert'] { border-color: #ff6b5e; --tail: #ff6b5e; }
+.mascotte__bubble[data-mood='happy'] { border-color: #ffc45a; --tail: #ffc45a; }
+.mascotte__bubble p { margin: 0; }
+.mascotte__close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #c9d4ff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.mascotte__close:hover { background: #ffffff1f; color: #fff; }
+.mascotte__link {
+  margin-top: 8px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: #a9c2ff;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.mascotte__link:hover { color: #fff; }
+.mascotte__caret { opacity: 0.7; }
+.mascotte__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.mascotte__bubble :focus-visible { outline-color: #ffc45a; }
+
+.mascotte__panel {
+  background: #fff;
+  border: 2px solid #1f2430;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 10px;
+  width: 280px;
+  max-width: 100%;
+}
+.mascotte__row { display: grid; gap: 4px; }
+.mascotte__row--inline { display: flex; align-items: center; gap: 8px; }
+.mascotte__note { font-size: 12px; color: #4a5160; }
+.mascotte__ends { display: flex; justify-content: space-between; font-size: 12px; color: #4a5160; }
+.mascotte__panel select,
+.mascotte__panel input[type='range'] { width: 100%; }
+
+.mascotte__dock { display: flex; align-items: flex-end; gap: 8px; }
+.mascotte__figure { width: 88px; height: 96px; transform-origin: bottom center; }
+.mascotte__figure--happy { animation: mascotte-hop 0.5s ease-out; }
+.mascotte__figure--alert { animation: mascotte-shake 0.4s ease-in-out; }
+.mascotte__figure--neutral,
+.mascotte__figure--sleepy { animation: mascotte-breathe 3.2s ease-in-out infinite; }
+.mascotte__figure--terre { width: 120px; height: 120px; margin: 6px; animation: none; }
+.mascotte__controls { display: flex; flex-direction: column; gap: 6px; }
+
+.mascotte__btn {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 10px;
+  min-height: 32px;
+  border: 2px solid #1f2430;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2430;
+  cursor: pointer;
+}
+.mascotte__btn:hover { background: #eef0f4; }
+.mascotte__btn--primary { background: #1f2430; color: #fff; }
+.mascotte__btn--primary:hover { background: #333a4b; }
+.mascotte :focus-visible { outline: 3px solid #1a5fd0; outline-offset: 2px; }
+
+@keyframes mascotte-pop { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes mascotte-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-12px); } }
+@keyframes mascotte-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+@keyframes mascotte-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.03); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mascotte *,
+  .mascotte *::before,
+  .mascotte *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
